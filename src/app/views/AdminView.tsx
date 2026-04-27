@@ -25,6 +25,7 @@ import { WalletIcon } from '../components/WalletIcon';
 import { PokerWalletIcon } from '../components/PokerWalletIcon';
 import { walletImages } from '../constants/walletImages';
 import { Pencil } from 'lucide-react';
+import TournamentScheduler from '../components/TournamentScheduler';
 
 interface Player {
   id: string;
@@ -2815,80 +2816,7 @@ export function AdminView() {
         </TabsContent>
 
         <TabsContent value="schedules">
-          <div className="space-y-4">
-            {/* Schedules Table */}
-            <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Tournament Name</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Level</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Poker Room</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Buy-in</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Rake</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Max Entries</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Start Time</th>
-                      <th className="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {schedules.length === 0 ? (
-                      <tr>
-                        <td colSpan={8} className="px-4 py-12 text-center text-gray-500">
-                          No schedules yet. Use ⌘K to add a schedule.
-                        </td>
-                      </tr>
-                    ) : (
-                      schedules.map(schedule => (
-                        <tr key={schedule.id} className="hover:bg-gray-50">
-                          <td className="px-4 py-3">
-                            <span className="text-sm font-medium text-gray-900">{schedule.tournamentName}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="inline-flex items-center px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded">
-                              {schedule.level}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-sm text-gray-600">{schedule.pokerRoom || '-'}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-sm font-semibold text-gray-900">${schedule.buyIn}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-sm text-gray-600">${schedule.rake ?? 0}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-sm text-gray-600">{schedule.maxEntries ?? '-'}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-sm text-gray-600">{schedule.startTime || '-'}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <div className="flex items-center justify-center gap-2">
-                              <button
-                                onClick={() => handleEditSchedule(schedule)}
-                                className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
-                              >
-                                <Pencil className="w-4 h-4" />
-                              </button>
-                              <button
-                                onClick={() => handleDeleteSchedule(schedule.id)}
-                                className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-                              >
-                                <Trash className="w-4 h-4" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <TournamentScheduler />
         </TabsContent>
       </Tabs>
 
