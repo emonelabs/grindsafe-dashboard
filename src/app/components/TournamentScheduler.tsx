@@ -10,6 +10,7 @@ import { cn } from './ui/utils';
 
 const STORAGE_KEY = 'grindsafe_schedules';
 const CARDS_PER_PAGE = 21;
+const SHARKSCOPE_LOGO = '/imgs/sharkscope-logo.png';
 
 interface ScheduledTournament extends SharkScopeTournament {
   notes?: string;
@@ -141,19 +142,27 @@ function TournamentCard({ tournament, isSelected, onAdd }: TournamentCardProps) 
           <Award className="w-3 h-3 text-amber-500" />
           <span className="text-gray-600">{formatCurrency(tournament.prizePool)}</span>
         </div>
-        <Button
-          size="sm"
-          variant="default"
-          disabled={isSelected || isFull}
-          onClick={onAdd}
-          className={cn('h-7 px-2 text-xs gap-1', isSelected ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-900 hover:bg-gray-800')}
-        >
-          {isSelected ? (
-            <><Calendar className="w-3 h-3" />Added</>
-          ) : (
-            <><Plus className="w-3 h-3" />Add</>
-          )}
-        </Button>
+        <div className="flex items-center gap-2">
+          <img 
+            src={SHARKSCOPE_LOGO} 
+            alt="SharkScope" 
+            className="h-4 w-auto object-contain opacity-40 hover:opacity-70 transition-opacity"
+            title="Data from SharkScope"
+          />
+          <Button
+            size="sm"
+            variant="default"
+            disabled={isSelected || isFull}
+            onClick={onAdd}
+            className={cn('h-7 px-2 text-xs gap-1', isSelected ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-900 hover:bg-gray-800')}
+          >
+            {isSelected ? (
+              <><Calendar className="w-3 h-3" />Added</>
+            ) : (
+              <><Plus className="w-3 h-3" />Add</>
+            )}
+          </Button>
+        </div>
       </div>
     </div>
   );
