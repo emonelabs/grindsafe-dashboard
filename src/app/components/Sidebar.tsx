@@ -115,11 +115,11 @@ export function Sidebar() {
                 <div className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-md transition-colors">
                   <div className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center flex-shrink-0">
                     <span className="text-white text-xs font-semibold">
-                      {user?.name.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
+                      {user?.username.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <div className="text-sm font-medium text-gray-900 truncate">{user?.name || 'User'}</div>
+                    <div className="text-sm font-medium text-gray-900 truncate">{user?.username || 'User'}</div>
                     <div className="text-xs text-gray-500 capitalize">{user?.role || 'Guest'}</div>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export function Sidebar() {
                 <div className="flex flex-col items-center p-2 hover:bg-gray-50 rounded-md transition-colors">
                   <div className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center">
                     <span className="text-white text-xs font-semibold">
-                      {user?.name.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
+                      {user?.username.split(' ').map(n => n[0]).join('').toUpperCase() || 'U'}
                     </span>
                   </div>
                 </div>
